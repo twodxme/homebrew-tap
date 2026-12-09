@@ -7,16 +7,26 @@ cask "tuck" do
   desc "Hide rarely used menu bar icons behind a divider"
   homepage "https://github.com/twodxme/macos-tuck"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on macos: :ventura
 
   app "Tuck.app"
 
   uninstall quit: "com.twodxme.tuck"
 
-  zap trash: "~/Library/Preferences/com.twodxme.tuck.plist"
+  zap trash: [
+    "~/Library/Caches/com.twodxme.tuck",
+    "~/Library/HTTPStorages/com.twodxme.tuck",
+    "~/Library/Preferences/com.twodxme.tuck.plist",
+  ]
 
   caveats <<~EOS
-    Tuck is ad-hoc signed, not notarized, so macOS blocks its first launch.
+    Tuck is signed with its own certificate but not notarized, so macOS
+    blocks its first launch.
     Open it once, then click Open Anyway in
     System Settings → Privacy & Security.
 
