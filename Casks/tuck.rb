@@ -1,6 +1,6 @@
 cask "tuck" do
-  version "1.4.18"
-  sha256 "7b3c17b46e96f8c77835aca88d50da877c96c312ef039f8826bf31adc46f51ca"
+  version "1.4.19"
+  sha256 "71ac8d9ab8b2ddaa362881180bbafeed98f134de7f553a222ba94ec9b7749720"
 
   url "https://github.com/twodxme/macos-tuck/releases/download/v#{version}/Tuck.zip"
   name "Tuck"
